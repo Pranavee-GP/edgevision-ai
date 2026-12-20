@@ -1,0 +1,98 @@
+{
+  "precision": 0.9635,
+  "recall": 0.9839,
+  "f1_score": 0.9736,
+  "map50": 0.9826,
+  "map50_95": 0.8234,
+  "per_class_ap50": {
+    "worker": 1.0,
+    "hardhat": 0.986,
+    "safety_vest": 0.9191,
+    "forklift": 1.0,
+    "pallet": 1.0,
+    "crate": 0.9907
+  },
+  "per_class_ap50_95": {
+    "worker": 0.8939,
+    "hardhat": 0.6789,
+    "safety_vest": 0.6468,
+    "forklift": 0.9234,
+    "pallet": 0.9029,
+    "crate": 0.8946
+  },
+  "error_analysis": {
+    "true_positives": 407,
+    "false_positives_background": 20,
+    "false_positives_localization": 1,
+    "false_positives_class_confusion": 0,
+    "false_negatives_missed": 7,
+    "confusion_matrix": [
+      [
+        99,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        70,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        75,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        50,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        59,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        54,
+        1
+      ],
+      [
+        0,
+        0,
+        21,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "num_images": 32,
+  "num_ground_truth": 414,
+  "num_predictions": 428
+}

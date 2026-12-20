@@ -1,0 +1,31 @@
+model:
+  backend: onnx                      # pytorch | onnx | tensorrt
+  pytorch_weights: models/edgevision_yolov8n.pt
+  onnx_weights: models/edgevision_yolov8n.onnx
+  tensorrt_engine: models/edgevision_yolov8n.engine
+  img_size: 416
+  conf_threshold: 0.30
+  iou_threshold: 0.45
+
+tracker:
+  track_high_thresh: 0.45
+  track_low_thresh: 0.12
+  new_track_thresh: 0.50
+  match_thresh: 0.80
+  track_buffer: 30
+  max_trajectory_len: 45
+
+analytics:
+  fps_reference: 30.0
+  pixels_per_meter: 42.0
+  forklift_worker_min_distance_px: 150.0
+  restricted_zone_norm:
+    - [0.02, 0.14]
+    - [0.27, 0.14]
+    - [0.27, 0.50]
+    - [0.02, 0.50]
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  demo_video: media/raw_industrial_cctv.mp4

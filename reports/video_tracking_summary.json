@@ -1,0 +1,210 @@
+{
+  "frames_processed": 420,
+  "backend": "onnx",
+  "mean_inference_ms": 25.12,
+  "mean_fps": 39.8,
+  "total_unique_track_ids": 14,
+  "alert_totals": {
+    "PROXIMITY_HAZARD": 228,
+    "RESTRICTED_ZONE": 278,
+    "PPE_VIOLATION": 460
+  },
+  "sample_alert_events": [
+    {
+      "frame": 1,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 8,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 9,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 11,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 12,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 13,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 14,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "frame": 15,
+      "alerts": [
+        {
+          "alert_type": "PPE_VIOLATION",
+          "severity": "WARNING",
+          "message": "Worker #11 missing hardhat",
+          "track_ids": [
+            11
+          ]
+        }
+      ]
+    }
+  ],
+  "output_video": "/home/antigravity/edgevision-ai/media/tracked_industrial_cctv.mp4"
+}

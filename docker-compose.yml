@@ -1,0 +1,22 @@
+services:
+  edgevision-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: edgevision-ai:latest
+    container_name: edgevision-api
+    ports:
+      - "8000:8000"
+    environment:
+      - EDGEVISION_BACKEND=onnx
+      - EDGEVISION_CONF=0.30
+    volumes:
+      - ./models:/app/models:ro
+      - ./reports:/app/reports:ro
+      - ./media:/app/media:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

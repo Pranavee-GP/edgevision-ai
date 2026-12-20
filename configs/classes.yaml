@@ -1,0 +1,24 @@
+classes:
+  0: worker
+  1: hardhat
+  2: safety_vest
+  3: forklift
+  4: pallet
+  5: crate
+
+colors_bgr:
+  worker: [255, 191, 0]       # Deep Sky Blue
+  hardhat: [0, 230, 255]      # Bright Yellow
+  safety_vest: [0, 140, 255]  # Safety Orange
+  forklift: [60, 76, 231]     # Industrial Red
+  pallet: [113, 204, 46]      # Emerald Green
+  crate: [182, 89, 155]       # Purple
+
+safety_rules:
+  forklift_worker_min_distance_px: 150.0
+  restricted_zone_norm:
+    - [0.02, 0.14]
+    - [0.27, 0.14]
+    - [0.27, 0.50]
+    - [0.02, 0.50]
+  ppe_check_enabled: true

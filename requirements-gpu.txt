@@ -1,0 +1,4 @@
+-r requirements.txt
+onnxruntime-gpu>=1.18.0
+tensorrt>=10.0.0
+pycuda>=2024.1

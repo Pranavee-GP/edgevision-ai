@@ -1,0 +1,16 @@
+{
+  "pytorch_weights": "/home/antigravity/edgevision-ai/models/edgevision_yolov8n.pt",
+  "onnx_weights": "/home/antigravity/edgevision-ai/models/edgevision_yolov8n.onnx",
+  "img_size": 416,
+  "opset": 12,
+  "onnx_valid": true,
+  "pytorch_size_mb": 6.17,
+  "onnx_size_mb": 12.09,
+  "pytorch_mean_ms": 32.29,
+  "onnx_mean_ms": 26.75,
+  "pytorch_fps": 31.0,
+  "onnx_fps": 37.4,
+  "speedup_factor": 1.21,
+  "parity_detection_count_diff": 0,
+  "tensorrt_status": "ready_for_gpu_deployment (TensorRT requires NVIDIA CUDA GPU; build via Dockerfile.gpu)"
+}

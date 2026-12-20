@@ -1,0 +1,16 @@
+{
+  "base_model": "yolov8n.pt",
+  "device": "cpu",
+  "epochs": 15,
+  "img_size": 416,
+  "batch_size": 16,
+  "best_weights": "/home/antigravity/edgevision-ai/models/edgevision_yolov8n.pt",
+  "results_csv": "/home/antigravity/edgevision-ai/runs/train/edgevision_industrial/results.csv",
+  "metrics": {
+    "metrics/precision(B)": 0.96023,
+    "metrics/recall(B)": 0.98588,
+    "metrics/mAP50(B)": 0.98524,
+    "metrics/mAP50-95(B)": 0.81018,
+    "fitness": 0.81018
+  }
+}

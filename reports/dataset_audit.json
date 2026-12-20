@@ -1,0 +1,20 @@
+{
+  "total_images": 348,
+  "total_annotations": 4596,
+  "missing_label_files": 0,
+  "corrupt_images": 0,
+  "invalid_boxes": 0,
+  "class_distribution": {
+    "worker": 1039,
+    "hardhat": 793,
+    "safety_vest": 827,
+    "forklift": 515,
+    "pallet": 728,
+    "crate": 694
+  },
+  "split_counts": {
+    "train": 280,
+    "val": 36,
+    "test": 32
+  }
+}
