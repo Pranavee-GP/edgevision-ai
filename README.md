@@ -1,12 +1,12 @@
 # EdgeVision AI — Real-Time Industrial Object Detection & Tracking Platform
 
 [![Tests](https://img.shields.io/badge/Tests-11%20Passed-22c55e?logo=pytest&logoColor=white)](tests/)
+[![Docker](https://img.shields.io/badge/Docker-Verified%20Live-2496ED?logo=docker&logoColor=white)](reports/docker_verification.json)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-YOLOv8-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![ONNX Runtime](https://img.shields.io/badge/ONNX-Runtime-005CED?logo=onnx&logoColor=white)](https://onnxruntime.ai/)
 [![TensorRT](https://img.shields.io/badge/NVIDIA-TensorRT-76B900?logo=nvidia&logoColor=white)](https://developer.nvidia.com/tensorrt)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Service-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
 **EdgeVision AI** is an end-to-end real-time industrial computer vision platform built with **PyTorch, YOLOv8, OpenCV, ByteTrack, ONNX Runtime, TensorRT, FastAPI, and Docker**. It detects and tracks industrial assets and personnel across warehouse/factory CCTV streams, performs real-time movement & safety compliance analytics, and deploys as a scalable containerized inference service.
 
@@ -14,7 +14,9 @@
   <img src="media/edgevision_preview.gif" alt="EdgeVision AI Live CCTV Detection & ByteTrack Demo" width="88%" />
 </p>
 
-> **Project Showcase Video:** Watch the full HD (1280×720) walkthrough covering architecture, fine-tuning metrics, split-screen raw vs. tracked CCTV demo, ONNX optimization, and FastAPI/Docker deployment in [`media/edgevision_ai_showcase.mp4`](media/edgevision_ai_showcase.mp4).
+> **Full Narrated Workflow Video (HD 1280×720, Voiceover + Subtitles):** Watch the complete 8-chapter narrated walkthrough explaining every stage of the pipeline—data engineering, CCTV augmentation, YOLOv8 fine-tuning curves, evaluation & error diagnostics, ByteTrack Kalman tracking & safety rules, live split-screen/full-screen CCTV demo, ONNX/TensorRT optimization, and verified Dockerized FastAPI deployment—in [`media/edgevision_ai_showcase.mp4`](media/edgevision_ai_showcase.mp4).
+>
+> **Written Technical Walkthrough:** Read the full 7-stage engineering breakdown in [`docs/WORKFLOW.md`](docs/WORKFLOW.md).
 
 ---
 
@@ -92,7 +94,11 @@ Evaluated using the exported ONNX Runtime model (`models/edgevision_yolov8n.onnx
 
 ---
 
-## Live Tracking & Dataset Visuals
+## Training Progression, Live Tracking & Dataset Visuals
+
+<p align="center">
+  <img src="reports/training_curves.png" alt="YOLOv8n PyTorch 15-Epoch Training Curves" width="94%" />
+</p>
 
 | Real-Time Tracked CCTV Frame (ONNX + ByteTrack + Alerts) | Annotated & Augmented Training Dataset Samples |
 | :---: | :---: |

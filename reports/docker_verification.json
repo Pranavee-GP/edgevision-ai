@@ -1,0 +1,32 @@
+{
+  "docker_image": "edgevision-ai:latest",
+  "container_verified": true,
+  "dashboard_http_status": 200,
+  "metrics_http_status": 200,
+  "health_response": {
+    "status": "healthy",
+    "version": "1.0.0",
+    "backend": "onnx",
+    "model_loaded": true,
+    "classes": {
+      "0": "worker",
+      "1": "hardhat",
+      "2": "safety_vest",
+      "3": "forklift",
+      "4": "pallet",
+      "5": "crate"
+    }
+  },
+  "detect_image_summary": {
+    "backend": "onnx",
+    "inference_ms": 66.98,
+    "num_detections": 20,
+    "class_counts": {
+      "forklift": 9,
+      "worker": 4,
+      "crate": 2,
+      "safety_vest": 3,
+      "hardhat": 2
+    }
+  }
+}
