@@ -1,19 +1,59 @@
-# EdgeVision AI — Complete End-to-End Workflow Guide
+# EdgeVision AI — Complete Problem, Architecture & Workflow Guide
 
-This document explains every stage of the **EdgeVision AI** pipeline—from raw industrial CCTV footage and annotated dataset preparation through PyTorch YOLOv8 fine-tuning, evaluation, ByteTrack multi-object tracking, ONNX/TensorRT optimization, and Dockerized FastAPI deployment.
+This document explains **what real-world industrial problem EdgeVision AI solves**, presents the **complete 3-plane system architecture**, and walks through every stage of the pipeline—from raw industrial CCTV footage and annotated dataset preparation through PyTorch YOLOv8 fine-tuning, evaluation, ByteTrack multi-object tracking, ONNX/TensorRT optimization, and Dockerized FastAPI deployment.
 
 ---
 
-## End-to-End Architecture Overview
+## What Problem Is EdgeVision AI Solving?
+
+Modern warehouses, factories, and logistics hubs rely heavily on CCTV cameras, yet face four acute safety and operational failures:
+
+1. **Passive Surveillance & Human Fatigue:** Traditional CCTV only records footage for post-incident forensics. A single supervisor monitoring walls of camera feeds inevitably misses split-second safety hazards.
+2. **Forklift–Worker Collision Risk:** Heavy counterbalance forklifts and pedestrians share tight aisles and blind intersections, making struck-by incidents one of the deadliest warehouse hazards.
+3. **Unmonitored PPE & Restricted Zone Breaches:** Workers occasionally enter active aisles without a `hardhat` or `safety_vest`, or step into high-voltage/hazardous zones without triggering immediate intervention.
+4. **Cloud Latency & Single-Frame ID Flicker:** Streaming HD video to cloud APIs incurs high bandwidth cost and latency, while plain single-frame detectors lose identities behind pillars/shelving and cannot compute object velocity or closing distance.
+
+**EdgeVision AI** turns standard CCTV streams into an **active, on-premise edge safety guardian** running at **39.8 FPS** (ONNX Runtime CPU) or **NVIDIA TensorRT FP16**, combining persistent 8D Kalman ByteTrack IDs with instant automated proximity, zone-breach, and PPE alerts.
+
+---
+
+## Complete 3-Plane System Architecture
+
+![EdgeVision AI 3-Plane System Architecture](../reports/architecture_diagram.png)
 
 ```mermaid
-flowchart TD
-    S1["Stage 1: Data Generation & Preprocessing<br/>6-class CCTV dataset · YOLO Audit · Letterbox"] --> S2["Stage 2: CCTV Augmentation<br/>Flip · Lighting · Motion Blur · Noise · Cutout"]
-    S2 --> S3["Stage 3: YOLOv8 Fine-Tuning (PyTorch)<br/>Transfer Learning · AdamW · 15 Epochs @ 416px"]
-    S3 --> S4["Stage 4: Model Evaluation & Error Taxonomy<br/>Precision · Recall · mAP@50 · mAP@50-95 · Confusion Matrix"]
-    S4 --> S5["Stage 5: Model Export & Optimization<br/>ONNX Opset 12 + onnxslim · Parity Check · TensorRT FP16"]
-    S5 --> S6["Stage 6: Real-Time Tracking & Analytics<br/>ByteTrack (Kalman + 2-Stage IoU) · Speed · PPE · Zone · Proximity"]
-    S6 --> S7["Stage 7: FastAPI Service & Docker Deployment<br/>REST · MJPEG Stream · WebSocket · Prometheus · CPU & GPU Containers"]
+flowchart TB
+    subgraph PlaneA["Plane A · Offline ML Engineering & Optimization (scripts/run_end_to_end.py)"]
+        direction LR
+        A1["1. Data & Audit<br/>generator.py · preprocessing.py<br/>348 scenes · 6 classes · 0 corrupt"]
+        A2["2. CCTV Augment<br/>augmentation.py<br/>Flip · Blur · Noise · Cutout · 416px"]
+        A3["3. YOLOv8 Train<br/>training/train.py<br/>PyTorch AdamW · 15 ep · 98.5% Val"]
+        A4["4. Eval & Errors<br/>evaluation/evaluator.py<br/>98.26% mAP@50 · 0 Confusions"]
+        A5["5. ONNX & TRT Export<br/>inference/export.py<br/>Opset 12 · 1.21x CPU · TRT FP16"]
+        A1 --> A2 --> A3 --> A4 --> A5
+    end
+
+    subgraph PlaneB["Plane B · Real-Time Edge Runtime (EdgeVisionPipeline · 39.8 FPS)"]
+        direction LR
+        B1["CCTV Input<br/>1280x720 RTSP/MP4<br/>Letterbox 416x416"]
+        B2["Pluggable Detector<br/>inference/detector.py<br/>ONNX / TensorRT / PyTorch"]
+        B3["ByteTrack Engine<br/>tracking/bytetrack.py<br/>8D Kalman + 2-Stage IoU"]
+        B4["Safety Analytics<br/>tracking/analytics.py<br/>Speed · PPE · Zone · Proximity"]
+        B5["OpenCV Telemetry HUD<br/>inference/pipeline.py<br/>Trails · IDs · Alert Vectors"]
+        B1 --> B2 --> B3 --> B4 --> B5
+    end
+
+    subgraph PlaneC["Plane C · Production Serving, Observability & Deployment"]
+        direction LR
+        C1["FastAPI Microservice<br/>api/main.py & schemas.py<br/>REST · MJPEG · WS /ws/analytics"]
+        C2["Web UI & Prometheus<br/>static/index.html<br/>/health · /metrics Histograms"]
+        C3["Containers & Config<br/>Dockerfile · Dockerfile.gpu<br/>configs/pipeline.yaml"]
+    end
+
+    A5 -->|"models/edgevision_yolov8n.onnx & .pt"| B2
+    B5 -->|"FrameAnalytics JSON + Annotated Frames"| C1
+    C1 --- C2
+    C2 --- C3
 ```
 
 ---

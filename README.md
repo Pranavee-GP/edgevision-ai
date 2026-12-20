@@ -14,9 +14,9 @@
   <img src="media/edgevision_preview.gif" alt="EdgeVision AI Live CCTV Detection & ByteTrack Demo" width="88%" />
 </p>
 
-> **Full Narrated Workflow Video (HD 1280×720, Voiceover + Subtitles):** Watch the complete 8-chapter narrated walkthrough explaining every stage of the pipeline—data engineering, CCTV augmentation, YOLOv8 fine-tuning curves, evaluation & error diagnostics, ByteTrack Kalman tracking & safety rules, live split-screen/full-screen CCTV demo, ONNX/TensorRT optimization, and verified Dockerized FastAPI deployment—in [`media/edgevision_ai_showcase.mp4`](media/edgevision_ai_showcase.mp4).
+> **Full Narrated Explainer Video (HD 1280×720, Neural Voiceover + Subtitles):** Watch the complete **10-chapter narrated walkthrough** explaining **what real-world industrial problem EdgeVision AI solves**, the **full 3-plane system architecture**, and every stage of the pipeline—data engineering, CCTV augmentation, YOLOv8 fine-tuning curves, evaluation & error diagnostics, ByteTrack Kalman tracking & safety rules, live split-screen/full-screen CCTV demo, ONNX/TensorRT optimization, and verified Dockerized FastAPI deployment—in [`media/edgevision_ai_showcase.mp4`](media/edgevision_ai_showcase.mp4).
 >
-> **Written Technical Walkthrough:** Read the full 7-stage engineering breakdown in [`docs/WORKFLOW.md`](docs/WORKFLOW.md).
+> **Written Technical Walkthrough:** Read the full problem statement, architecture breakdown, and 7-stage engineering guide in [`docs/WORKFLOW.md`](docs/WORKFLOW.md).
 
 ---
 
@@ -36,6 +36,10 @@
 ---
 
 ## System Architecture
+
+<p align="center">
+  <img src="reports/architecture_diagram.png" alt="EdgeVision AI Complete 3-Plane System Architecture" width="96%" />
+</p>
 
 ```mermaid
 flowchart LR
